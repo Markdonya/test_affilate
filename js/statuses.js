@@ -1,4 +1,6 @@
-const API_URL = 'https://crm.belmar.pro/api/v1/getstatuses';
+const API_BASE = 'https://crm.belmar.pro/api/v1/getstatuses';
+const CORS_PROXY = 'https://corsproxy.io/?';
+const API_URL = CORS_PROXY + encodeURIComponent(API_BASE);
 const TOKEN = 'ba67df6a-a17c-476f-8e95-bcdb75ed3958';
 
 let currentPage = 0;
@@ -67,9 +69,11 @@ async function loadStatuses() {
         });
         
         const result = await response.json();
+        console.log('API Response:', result);
         
         if (result.status === true) {
-            const data = JSON.parse(result.data);
+            // data может быть строкой или уже объектом
+            const data = typeof result.data === 'string' ? JSON.parse(result.data) : result.data;
             
             tableBody.innerHTML = '';
             
