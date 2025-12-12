@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Статусы лидов</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="nav">
+        <a href="index.html">Регистрация</a>
+        <a href="statuses.html" class="active">Статусы лидов</a>
+    </nav>
+
+    <div class="container">
+        <h1>Статусы лидов</h1>
+        
+        <div class="filters">
+            <div class="filter-group">
+                <label for="dateFrom">От:</label>
+                <input type="datetime-local" id="dateFrom">
+            </div>
+            <div class="filter-group">
+                <label for="dateTo">До:</label>
+                <input type="datetime-local" id="dateTo">
+            </div>
+            <button onclick="loadStatuses()" class="btn">Применить</button>
+        </div>
+
+        <div id="loading" class="loading" style="display: none;">Загрузка...</div>
+        <div id="error" class="error"></div>
+
+        <table id="statusTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Email</th>
+                    <th>Статус</th>
+                    <th>FTD</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+            </tbody>
+        </table>
+
+        <div class="pagination">
+            <button onclick="prevPage()" id="prevBtn" class="btn-small">Назад</button>
+            <span id="pageInfo">Страница 1</span>
+            <button onclick="nextPage()" id="nextBtn" class="btn-small">Вперёд</button>
+        </div>
+    </div>
+
+    <script src="js/statuses.js"></script>
+</body>
+</html>
